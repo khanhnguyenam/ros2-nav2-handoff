@@ -1,0 +1,96 @@
+{
+  "kind": "Ground-truth-pose LiDAR occupancy reference, not exact geometric truth",
+  "frame": "Gazebo world XY, no trajectory fitting",
+  "world_height_band_m": [
+    0.07,
+    1.1
+  ],
+  "resolution_m": 0.025,
+  "origin": [
+    -3.5,
+    -9.5,
+    0.0
+  ],
+  "scans_total": 1389,
+  "scans_used": 1385,
+  "max_pose_interpolation_bracket_s": 0.020999999999999908,
+  "source_capture": "gh02_reference",
+  "terrain": "GH02 1900 mm rigid uneven soil",
+  "lidar_in_base_m": [
+    0.72,
+    0,
+    0.05
+  ],
+  "lanes_y_m": [
+    -8.085,
+    -5.5,
+    -2.75,
+    0.0,
+    2.75,
+    5.5,
+    8.085
+  ],
+  "occupied_cells": 22103,
+  "free_cells": 700877,
+  "driven_footprint_free_cells": 1151,
+  "unknown_cells": 189020,
+  "path_length_m": 164.19645991849174,
+  "reference_distance_rms_m": 0.021191166835604656,
+  "reference_distance_max_m": 0.05744361201524431,
+  "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac",
+  "evidence": "Per scan, unique occupied and traversed cells. Occupied requires >=2 hits and 3*hits > misses. Free requires >=2 misses or a driven body footprint. Occupied cells are never cleared by footprint evidence.",
+  "notes": "Only valid returns clear rays. Unknown cells are retained. Survey uses truth only for reference construction and capture control.",
+  "lane_center_validation": [
+    {
+      "center_y_m": -8.085,
+      "samples": 680,
+      "free": 680,
+      "occupied": 0,
+      "unknown": 0
+    },
+    {
+      "center_y_m": -5.5,
+      "samples": 680,
+      "free": 680,
+      "occupied": 0,
+      "unknown": 0
+    },
+    {
+      "center_y_m": -2.75,
+      "samples": 680,
+      "free": 680,
+      "occupied": 0,
+      "unknown": 0
+    },
+    {
+      "center_y_m": 0,
+      "samples": 680,
+      "free": 680,
+      "occupied": 0,
+      "unknown": 0
+    },
+    {
+      "center_y_m": 2.75,
+      "samples": 680,
+      "free": 680,
+      "occupied": 0,
+      "unknown": 0
+    },
+    {
+      "center_y_m": 5.5,
+      "samples": 680,
+      "free": 680,
+      "occupied": 0,
+      "unknown": 0
+    },
+    {
+      "center_y_m": 8.085,
+      "samples": 680,
+      "free": 680,
+      "occupied": 0,
+      "unknown": 0
+    }
+  ],
+  "world_sha256": "6010209a7faa12a1f6f8c5a1b49273467405f79243dfe97040c28cd8bacfd164",
+  "robot_sha256": "226f11a00baea8fdd6b36afdad61f695d9afa976756abb332cfd8ce519173259"
+}

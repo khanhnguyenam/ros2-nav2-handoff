@@ -1,0 +1,16 @@
+# Frozen GH02 reference uses Gazebo world XY directly.
+# These values match the survey start and the launch arguments in README.
+amcl:
+  ros__parameters:
+    set_initial_pose: true
+    # Shared profile previously exercised on the independent cylinder field.
+    alpha1: 0.01
+    alpha2: 0.01
+    alpha3: 0.01
+    alpha4: 0.01
+    sigma_hit: 0.07
+    initial_pose:
+      x: 2.0
+      y: -8.085
+      z: 0.0
+      yaw: 0.0

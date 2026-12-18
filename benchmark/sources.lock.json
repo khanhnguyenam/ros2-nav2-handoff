@@ -1,0 +1,29 @@
+{
+  "FAST_LIO": {
+    "url": "https://github.com/hku-mars/FAST_LIO.git",
+    "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+    "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+  },
+  "LIO-SAM": {
+    "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+    "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+    "patch": "LIO-SAM.patch"
+  },
+  "Livox-SDK2": {
+    "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+    "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+  },
+  "gtsam": {
+    "url": "https://github.com/borglab/gtsam.git",
+    "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+  },
+  "kiss-icp": {
+    "url": "https://github.com/PRBonn/kiss-icp.git",
+    "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+    "patch": "kiss-icp.patch"
+  },
+  "livox_ros_driver2": {
+    "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+    "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+  }
+}

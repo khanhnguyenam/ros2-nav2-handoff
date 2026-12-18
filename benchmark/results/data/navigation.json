@@ -1,0 +1,70 @@
+{
+  "world_to_map_fixed": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "goals": [
+    {
+      "start_sim": 1.631,
+      "end_sim": 17.787,
+      "goal_x": 22.5,
+      "goal_y": -8.085,
+      "status": "interrupted",
+      "true_goal_error_m": {
+        "rmse": 19.855794456945382,
+        "median": 19.755437242810835,
+        "p95": 20.40464765592068,
+        "max": 20.501167525546535,
+        "final": 19.895084924822147
+      },
+      "sim_duration_s": 16.156,
+      "time_to_goal_bands_s": {
+        "0.5": null,
+        "0.25": null,
+        "0.1": null
+      },
+      "truth_to_active_plan_m": {
+        "rmse": 0.29216004259834527,
+        "median": 0.331640358318436,
+        "p95": 0.3659311993450564,
+        "max": 0.37313484344030723,
+        "final": 0.37313484344030723
+      },
+      "truth_lateral_m": {
+        "rmse": 0.2912704786224095,
+        "median": 0.33164035831843536,
+        "p95": 0.3659311993450563,
+        "max": 0.37313484344030706,
+        "final": 0.37313484344030706
+      },
+      "recoveries": null,
+      "plan_count": 37
+    }
+  ],
+  "run": "nav-fast_lio2-20261218-174804",
+  "method": "fast_lio2",
+  "duration_s": 16.156,
+  "length_m": 1.0778816763294212,
+  "ticks": 162,
+  "localization_ticks": 161,
+  "plan_ticks": 162,
+  "localization_m": {
+    "rmse": 0.2938780025874939,
+    "median": 0.3128337922010435,
+    "p95": 0.3853821715909949,
+    "max": 0.40130407842923715,
+    "final": 0.2376623054164256
+  },
+  "plan_distance_m": {
+    "rmse": 0.2921324098628023,
+    "median": 0.331640358318436,
+    "p95": 0.36524904070169356,
+    "max": 0.37263121152442,
+    "final": 0.37263121152442
+  },
+  "lethal_start_warnings": 6,
+  "spin_failures": 0,
+  "protocol": "Recovered diagnostic window from first recorded plan to last truth. No action result received. Feedback unavailable.",
+  "backup_attempts": 1
+}

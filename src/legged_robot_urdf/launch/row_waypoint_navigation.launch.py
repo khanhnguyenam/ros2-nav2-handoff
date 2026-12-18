@@ -8,8 +8,8 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     package_share = FindPackageShare('legged_robot_urdf')
-    localization_launch = PathJoinSubstitution([
-        package_share, 'launch', 'localization.launch.py'
+    navigation_launch = PathJoinSubstitution([
+        package_share, 'launch', 'navigation.launch.py'
     ])
     default_waypoints = PathJoinSubstitution([
         package_share, 'config', 'row_waypoints.yaml'
@@ -20,8 +20,9 @@ def generate_launch_description():
         DeclareLaunchArgument('waypoint_file', default_value=default_waypoints),
 
         IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(localization_launch),
+            PythonLaunchDescriptionSource(navigation_launch),
             launch_arguments={
+                'slam': 'False',
                 'rviz': LaunchConfiguration('rviz'),
             }.items(),
         ),

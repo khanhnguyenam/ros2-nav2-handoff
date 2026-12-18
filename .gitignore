@@ -5,3 +5,12 @@
 *.py[cod]
 *.log
 .DS_Store
+/external/src/
+/external/build/
+/external/install/
+/external/log/
+/external/venv/
+/external/deps/
+/external/deps-build/
+/benchmark/runs/
+/benchmark/results/*.zip

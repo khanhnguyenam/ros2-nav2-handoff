@@ -1,8 +1,0 @@
-# RUn a node
-ros2 run my_robot_controller my_first_node
-
-# Combine a pkg 
-colcon build --packages-select my_robot_controller
-source install/setup.bash
-
-or source ~/.bashrc

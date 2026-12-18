@@ -1,0 +1,10 @@
+image: gh02_ground_truth.pgm
+mode: trinary
+resolution: 0.025
+origin:
+- -3.5
+- -9.5
+- 0.0
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

@@ -1,0 +1,430 @@
+{
+  "ekf-20261218-162003": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/ros2-nav2-handoff/benchmark/runs/gh02_current-20261218-152241/bag",
+      "method": "ekf",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/ros2-nav2-handoff/benchmark/runs/ekf-20261218-162003/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "188",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "kiss_icp-20261218-165025": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/ros2-nav2-handoff/benchmark/runs/gh02_current-20261218-152241/bag",
+      "method": "kiss_icp",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/ros2-nav2-handoff/benchmark/runs/kiss_icp-20261218-165025/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "212",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "fast_lio2-20261218-155336": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/ros2-nav2-handoff/benchmark/runs/gh02_current-20261218-152241/bag",
+      "method": "fast_lio2",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/ros2-nav2-handoff/benchmark/runs/fast_lio2-20261218-155336/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "123",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "lio_sam-20261218-163438": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/ros2-nav2-handoff/benchmark/runs/gh02_current-20261218-152241/bag",
+      "method": "lio_sam",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/ros2-nav2-handoff/benchmark/runs/lio_sam-20261218-163438/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "207",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "ekf-20261218-171709": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/ros2-nav2-handoff/benchmark/runs/gh02_noise/bag",
+      "method": "ekf",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/ros2-nav2-handoff/benchmark/runs/ekf-20261218-171709/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "156",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "kiss_icp-20261218-172428": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/ros2-nav2-handoff/benchmark/runs/gh02_noise/bag",
+      "method": "kiss_icp",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/ros2-nav2-handoff/benchmark/runs/kiss_icp-20261218-172428/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "135",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "fast_lio2-20261218-173144": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/ros2-nav2-handoff/benchmark/runs/gh02_noise/bag",
+      "method": "fast_lio2",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/ros2-nav2-handoff/benchmark/runs/fast_lio2-20261218-173144/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "150",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "lio_sam-20261218-173901": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/ros2-nav2-handoff/benchmark/runs/gh02_noise/bag",
+      "method": "lio_sam",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/ros2-nav2-handoff/benchmark/runs/lio_sam-20261218-173901/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "159",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "nav-fast_lio2-20261218-174804": {
+    "args": {
+      "method": "fast_lio2"
+    },
+    "status": "interrupted",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "protocol": "Recovered diagnostic window from first recorded plan to last truth. No action result received. Feedback unavailable."
+  },
+  "nav-fast_lio2-20261218-175131": {
+    "args": {
+      "method": "fast_lio2",
+      "map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "lio_output": "imu",
+      "lio_config_sha256": null
+    },
+    "protocol": "common-map closed-loop, fixed controller, two short goals",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382"
+  }
+}

@@ -1,0 +1,32 @@
+/**:
+  ros__parameters:
+    feature_extract_enable: false
+    point_filter_num: 1
+    max_iteration: 4
+    filter_size_surf: 0.15
+    filter_size_map: 0.15
+    cube_side_length: 60.0
+    common.lid_topic: /benchmark/points
+    common.imu_topic: /benchmark/imu
+    common.time_sync_en: false
+    common.time_offset_lidar_to_imu: 0.0
+    preprocess.lidar_type: 2
+    preprocess.scan_line: 16
+    preprocess.scan_rate: 10
+    preprocess.timestamp_unit: 0
+    preprocess.blind: 0.3
+    mapping.acc_cov: 0.01
+    mapping.gyr_cov: 0.0001
+    mapping.b_acc_cov: 0.0001
+    mapping.b_gyr_cov: 0.000001
+    mapping.fov_degree: 360.0
+    mapping.det_range: 15.0
+    mapping.extrinsic_est_en: false
+    mapping.extrinsic_T: [0.72, 0.0, 0.0]
+    mapping.extrinsic_R: [1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0]
+    publish.path_en: true
+    publish.scan_publish_en: true
+    publish.dense_publish_en: false
+    publish.scan_bodyframe_pub_en: false
+    publish.map_en: true
+    pcd_save.pcd_save_en: false

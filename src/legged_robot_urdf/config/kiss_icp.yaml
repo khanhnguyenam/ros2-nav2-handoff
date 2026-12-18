@@ -1,0 +1,13 @@
+/**:
+  ros__parameters:
+    base_frame: base_link
+    lidar_odom_frame: kiss_odom
+    publish_odom_tf: false
+    invert_odom_tf: false
+    publish_debug_clouds: false
+    data.max_range: 15.0
+    data.min_range: 0.3
+    data.deskew: true
+    mapping.voxel_size: 0.24
+    registration.max_num_iterations: 8
+    registration.max_num_threads: 1

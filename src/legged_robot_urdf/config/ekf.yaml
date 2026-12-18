@@ -11,16 +11,28 @@ ekf_filter_node:
 
     map_frame: map
     odom_frame: odom
-    base_link_frame: base_link
+    base_link_frame: rear_axle
     world_frame: odom
 
-    odom0: /odom/raw
-    # Stable odometry-only baseline while the simulated IMU is validated.
-    odom0_config: [true,  true,  false,
-                   false, false, true,
-                   true,  false, false,
-                   false, false, true,
+    odom0: /odom/planar
+    # Fuse wheel velocity once at the rear axle, with a nonholonomic lateral constraint.
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, false,
                    false, false, false]
     odom0_queue_size: 10
     odom0_differential: false
     odom0_relative: false
+
+    # Fuse gyro yaw rate independently of wheel odometry. Orientation and
+    # acceleration are intentionally excluded until calibrated.
+    imu0: /imu/ekf
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_queue_size: 10
+    imu0_differential: false
+    imu0_relative: false

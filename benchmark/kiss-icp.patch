@@ -1,0 +1,54 @@
+diff --git a/cpp/kiss_icp/3rdparty/sophus/sophus.cmake b/cpp/kiss_icp/3rdparty/sophus/sophus.cmake
+index 6ebcc9d..a09d16d 100644
+--- a/cpp/kiss_icp/3rdparty/sophus/sophus.cmake
++++ b/cpp/kiss_icp/3rdparty/sophus/sophus.cmake
+@@ -25,5 +25,5 @@ set(SOPHUS_USE_BASIC_LOGGING ON CACHE BOOL "Don't use fmt for Sophus libraru")
+ set(BUILD_SOPHUS_TESTS OFF CACHE BOOL "Don't build Sophus tests")
+ set(BUILD_SOPHUS_EXAMPLES OFF CACHE BOOL "Don't build Sophus Examples")
+ 
+-FetchContent_Declare(sophus SYSTEM URL https://github.com/strasdat/Sophus/archive/refs/tags/1.24.6.tar.gz)
++FetchContent_Declare(sophus SYSTEM URL https://github.com/strasdat/Sophus/archive/refs/tags/1.24.6.tar.gz URL_HASH SHA256=3f3098bdac2c74d42a921dbfb0e5e4b23601739e35a1c1236c2807c399da960c)
+ FetchContent_MakeAvailable(sophus)
+diff --git a/cpp/kiss_icp/3rdparty/tsl_robin/tsl_robin.cmake b/cpp/kiss_icp/3rdparty/tsl_robin/tsl_robin.cmake
+index d70104e..413de40 100644
+--- a/cpp/kiss_icp/3rdparty/tsl_robin/tsl_robin.cmake
++++ b/cpp/kiss_icp/3rdparty/tsl_robin/tsl_robin.cmake
+@@ -21,5 +21,5 @@
+ # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ # SOFTWARE.
+ include(FetchContent)
+-FetchContent_Declare(tessil SYSTEM URL https://github.com/Tessil/robin-map/archive/refs/tags/v1.4.0.tar.gz)
++FetchContent_Declare(tessil SYSTEM URL https://github.com/Tessil/robin-map/archive/refs/tags/v1.4.0.tar.gz URL_HASH SHA256=7930dbf9634acfc02686d87f615c0f4f33135948130b8922331c16d90a03250c)
+ FetchContent_MakeAvailable(tessil)
+diff --git a/ros/src/OdometryServer.cpp b/ros/src/OdometryServer.cpp
+index c4b0fbb..c012137 100644
+--- a/ros/src/OdometryServer.cpp
++++ b/ros/src/OdometryServer.cpp
+@@ -45,8 +45,8 @@
+ #include <sensor_msgs/msg/point_cloud2.hpp>
+ #include <std_msgs/msg/string.hpp>
+ #include <std_srvs/srv/empty.hpp>
+-#include <tf2_ros/static_transform_broadcaster.hpp>
+-#include <tf2_ros/transform_broadcaster.hpp>
++#include <tf2_ros/static_transform_broadcaster.h>
++#include <tf2_ros/transform_broadcaster.h>
+ 
+ namespace {
+ Sophus::SE3d LookupTransform(const std::string &target_frame,
+diff --git a/ros/src/OdometryServer.hpp b/ros/src/OdometryServer.hpp
+index 78838d5..9d72407 100644
+--- a/ros/src/OdometryServer.hpp
++++ b/ros/src/OdometryServer.hpp
+@@ -32,9 +32,9 @@
+ #include <std_msgs/msg/header.hpp>
+ #include <std_srvs/srv/empty.hpp>
+ #include <string>
+-#include <tf2_ros/buffer.hpp>
+-#include <tf2_ros/transform_broadcaster.hpp>
+-#include <tf2_ros/transform_listener.hpp>
++#include <tf2_ros/buffer.h>
++#include <tf2_ros/transform_broadcaster.h>
++#include <tf2_ros/transform_listener.h>
+ 
+ namespace kiss_icp_ros {
+ 

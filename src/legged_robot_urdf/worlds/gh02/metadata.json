@@ -1,0 +1,132 @@
+{
+  "layout": {
+    "interior_width_m": 18.0,
+    "interior_length_m": 26.0,
+    "floor_x_range_m": [
+      -3.0,
+      26.0
+    ],
+    "floor_y_range_m": [
+      -9.0,
+      9.0
+    ],
+    "bed_x_range_m": [
+      4.0,
+      22.0
+    ],
+    "bed_center_y_m": [
+      6.875,
+      4.125,
+      1.375,
+      -1.375,
+      -4.125,
+      -6.875
+    ],
+    "aisle_center_y_m": [
+      5.5,
+      2.75,
+      0.0,
+      -2.75,
+      -5.5
+    ],
+    "bed_count": 6,
+    "aisle_count": 5,
+    "bed_width_m": 0.8,
+    "gap_m": 1.95,
+    "plants_per_row": 34,
+    "spacing_m": 0.506579189300537,
+    "end_inset_m": 0.6414433765411377,
+    "eave_m": 2.6,
+    "ridge_m": 4.2,
+    "entrance_clear_m": [
+      2.2,
+      2.38
+    ],
+    "canopy_actual_bounds_m": [
+      [
+        4.098359,
+        -7.3,
+        0.030463
+      ],
+      [
+        21.924101,
+        7.3,
+        1.770436
+      ]
+    ],
+    "headlands_m": [
+      4.0,
+      4.0
+    ],
+    "frame": "X down rows, +Y left, Z up",
+    "headland_circulation_z_m": 2.13,
+    "side_margin_m": 1.725
+  },
+  "navigation_audit": {
+    "full": {
+      "canopy_gap_m": [
+        1.8999999529449871,
+        1.8999999529951987,
+        1.8999999526020903,
+        1.8999999523783,
+        1.8999999525833378
+      ],
+      "clear_aisle_centered_width_m": 1.88,
+      "clear_side_lane_width_m": 1.55,
+      "headlands_m": [
+        4,
+        4
+      ],
+      "verified_main_and_outer_height_above_datum_m": 2.02,
+      "door_approach_x_m": [
+        -3,
+        4
+      ],
+      "door_clear_width_m": 2.2,
+      "audited_door_height_above_datum_m": 2.36
+    },
+    "light": {
+      "canopy_gap_m": [
+        1.8964936432175685,
+        1.8964936434406026,
+        1.89649364313482,
+        1.8965893463857957,
+        1.8964936431532076
+      ],
+      "clear_aisle_centered_width_m": 1.88,
+      "clear_side_lane_width_m": 1.55,
+      "headlands_m": [
+        4,
+        4
+      ],
+      "verified_main_and_outer_height_above_datum_m": 2.02,
+      "door_approach_x_m": [
+        -3,
+        4
+      ],
+      "door_clear_width_m": 2.2,
+      "audited_door_height_above_datum_m": 2.36
+    },
+    "floor_exact_oriented_faces": 417600,
+    "floor_max_adjacent_vertex_delta_m": 0.004420187453136196,
+    "door_floor_max_adjacent_vertex_delta_m": 0.002822365331239656
+  },
+  "terrain": {
+    "seed": 28641,
+    "surface": "synthetic compacted greenhouse soil with fine irregularity",
+    "grid_m": 0.05,
+    "vertices": 209741,
+    "triangles": 417600,
+    "z_min_m": -0.015648774919593884,
+    "z_max_m": 0.019328908474523766,
+    "z_peak_to_peak_m": 0.03497768339411765,
+    "z_std_m": 0.006173284849934013,
+    "triangle_slope_max_deg": 5.461750536893474,
+    "cell_max_triangle_slope_p95_deg": 2.491111787726691,
+    "rigid_surface": true
+  },
+  "source": "GH02_Gazebo_Navigation_1900mm/GH02_Gazebo_Navigation",
+  "variant": "Light",
+  "integration": "World plugins copied from cylinder_test.sdf. Internal world name retained for bridge compatibility. Mesh and texture paths made relative. Collision geometry unchanged.",
+  "source_world_sha256": "a15f354be7f4223dbbe5120e79f8a97d0e713de5802a957cdbdc099821ae1178"
+}

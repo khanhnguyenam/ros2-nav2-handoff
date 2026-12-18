@@ -1,0 +1,4 @@
+# Preserve the recorded CSV bytes, including the Python csv writer's CRLF.
+benchmark/results/data/*.csv -text whitespace=cr-at-eol
+# A single space is a required context marker on an empty unified diff line.
+benchmark/*.patch -text whitespace=-blank-at-eol,-blank-at-eof

@@ -7,12 +7,13 @@ import threading
 
 import rclpy
 import yaml
-from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
+from geometry_msgs.msg import Pose, PoseStamped, PoseWithCovarianceStamped
 from nav2_msgs.action import NavigateThroughPoses
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from visualization_msgs.msg import Marker, MarkerArray
+from tf2_ros import Buffer, TransformException, TransformListener
 
 
 class RowWaypointMission(Node):
@@ -35,6 +36,8 @@ class RowWaypointMission(Node):
             self.graph[second].append((first, distance))
 
         self.current_pose = None
+        self.tf_buffer = Buffer()
+        self.tf_listener = TransformListener(self.tf_buffer, self)
         self.pending_target = None
         self.goal_active = False
         self.lock = threading.Lock()
@@ -54,7 +57,7 @@ class RowWaypointMission(Node):
         self.create_timer(1.0, self._publish_markers)
 
         self.get_logger().info(
-            'Loaded 24 garden waypoints. Enter a destination ID from 1 to 24.'
+            'Loaded 42 GH02 waypoints. Enter a destination ID from 1 to 42.'
         )
         threading.Thread(target=self._keyboard_loop, daemon=True).start()
 
@@ -118,7 +121,7 @@ class RowWaypointMission(Node):
             return
 
         while rclpy.ok():
-            sys.stdout.write('\nDestination waypoint [1-24], q to quit: ')
+            sys.stdout.write('\nDestination waypoint [1-42], q to quit: ')
             sys.stdout.flush()
             raw_value = terminal.readline()
             if not raw_value:
@@ -129,10 +132,10 @@ class RowWaypointMission(Node):
             try:
                 target = int(raw_value)
             except ValueError:
-                self.get_logger().warning('Please enter an integer from 1 to 24.')
+                self.get_logger().warning('Please enter an integer from 1 to 42.')
                 continue
             if target not in self.points:
-                self.get_logger().warning('Waypoint ID must be from 1 to 24.')
+                self.get_logger().warning('Waypoint ID must be from 1 to 42.')
                 continue
             with self.lock:
                 self.pending_target = target
@@ -145,6 +148,19 @@ class RowWaypointMission(Node):
                 self.current_pose.position.y - self.points[point_id]['y'],
             ),
         )
+
+    def _refresh_pose_from_tf(self):
+        try:
+            transform = self.tf_buffer.lookup_transform(
+                self.frame_id, 'rear_axle', rclpy.time.Time()
+            )
+        except TransformException:
+            return False
+        self.current_pose = Pose()
+        self.current_pose.position.x = transform.transform.translation.x
+        self.current_pose.position.y = transform.transform.translation.y
+        self.current_pose.orientation = transform.transform.rotation
+        return True
 
     def _shortest_path(self, start, goal):
         distances = {start: 0.0}
@@ -214,7 +230,7 @@ class RowWaypointMission(Node):
             else:
                 return
 
-        if self.current_pose is None:
+        if self.current_pose is None and not self._refresh_pose_from_tf():
             self.get_logger().warning('Waiting for AMCL pose; set 2D Pose Estimate.')
             self._retry_target(target)
             return

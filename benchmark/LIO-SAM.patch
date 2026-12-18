@@ -1,0 +1,27 @@
+diff --git a/src/imuPreintegration.cpp b/src/imuPreintegration.cpp
+index 8420c04..3fc01ee 100644
+--- a/src/imuPreintegration.cpp
++++ b/src/imuPreintegration.cpp
+@@ -14,7 +14,6 @@
+ #include <gtsam/inference/Symbol.h>
+ 
+ #include <gtsam/nonlinear/ISAM2.h>
+-#include <gtsam_unstable/nonlinear/IncrementalFixedLagSmoother.h>
+ 
+ using gtsam::symbol_shorthand::X; // Pose3 (x,y,z,r,p,y)
+ using gtsam::symbol_shorthand::V; // Vel   (xdot,ydot,zdot)
+@@ -400,6 +399,14 @@ public:
+             else
+                 break;
+         }
++        // A LiDAR correction can overtake its IMU samples during ROS2 bag
++        // replay. A zero-duration preintegration makes the bias between-factor
++        // covariance singular, causing GTSAM to abort the whole node.
++        if (imuIntegratorOpt_->deltaTij() <= 0.0)
++        {
++            RCLCPP_WARN(get_logger(), "Waiting for IMU samples before LiDAR correction");
++            return;
++        }
+         // add imu factor to graph
+         const gtsam::PreintegratedImuMeasurements& preint_imu = dynamic_cast<const gtsam::PreintegratedImuMeasurements&>(*imuIntegratorOpt_);
+         gtsam::ImuFactor imu_factor(X(key - 1), V(key - 1), X(key), V(key), B(key - 1), preint_imu);
