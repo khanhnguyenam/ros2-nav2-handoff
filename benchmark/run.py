@@ -20,6 +20,18 @@ def reusable(folder, label, bag):
         return False
     if label == 'capture':
         return (folder / 'bag/metadata.yaml').exists()
+    if (folder / "play.log").exists() and "Message queue starved" in (folder / "play.log").read_text():
+        return False
+    provenance = folder / 'provenance.json'
+    if not provenance.is_file():
+        return False
+    files = read(provenance)['robot_files_sha256']
+    for relative in ('src/livox_cloud_to_scan.cpp', 'src/cloud_xyz.hpp', 'src/estimator_adapter.cpp',
+                     'config/amcl.yaml', 'launch/estimator.launch.py',
+                     'launch/navigation.launch.py', 'launch/benchmark.launch.py'):
+        path = ROBOT / relative
+        if files.get(str(path.relative_to(ROOT))) != digest(path):
+            return False
     config = folder / 'config' / f'{label}.yaml'
     metrics = folder / 'metrics.json'
     return (
@@ -52,7 +64,7 @@ class Study:
         if label in runs and reusable(Path(runs[label]), label, bag):
             print('Reusing', runs[label], flush=True)
             return Path(runs[label])
-        args = ['collect', 'gh02_current', '--greenhouse'] if bag is None else [
+        args = ['collect', 'lidar_imu_drive', '--greenhouse'] if bag is None else [
             'replay', str(bag), label, '--reference-map', str(MAP.with_suffix('.yaml')),
             '--amcl-config', str(PROFILE), '--play-delay', '2'
         ]
@@ -71,35 +83,20 @@ class Study:
         self.save(label)
         return folder
 
-    def noisy_bag(self):
-        from benchlib.simulation import greenhouse_noise
-        clean = Path(study_state(RUN / CASES['clean'] / 'state.json')['runs']['capture'])
-        if self.state.get('source', str(clean)) != str(clean):
-            raise ValueError('The noisy bag belongs to another capture')
-        bag = self.out / 'bag'
-        if not (bag / 'coherence.json').exists():
-            pending = self.out / f'pending-{time.time_ns()}'
-            greenhouse_noise(clean / 'bag', pending)
-            pending.rename(bag)
-        self.state['runs']['capture'] = str(self.out)
-        self.state['source'] = str(clean)
-        return bag
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--noise', action='store_true')
     parser.add_argument('--method', choices=METHODS)
     parser.add_argument('--evaluate', action='store_true', help='Recompute all paired CSVs')
     args = parser.parse_args()
     if args.evaluate:
-        if args.method or args.noise:
-            parser.error('Evaluation requires both conditions and all four methods')
+        if args.method:
+            parser.error('Evaluation requires all four methods')
         from benchlib.evaluation import evaluate
         evaluate()
         return
-    study = Study('noisy' if args.noise else 'clean')
-    bag = study.noisy_bag() if args.noise else study.trial('capture') / 'bag'
+    study = Study('gyro')
+    bag = study.trial('capture') / 'bag'
     for method in ([args.method] if args.method else METHODS):
         try:
             study.trial(method, bag)

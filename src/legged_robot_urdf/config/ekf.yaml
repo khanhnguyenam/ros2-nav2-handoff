@@ -14,20 +14,17 @@ ekf_filter_node:
     base_link_frame: rear_axle
     world_frame: odom
 
-    odom0: /odom/planar
-    # Fuse wheel velocity once at the rear axle, with a nonholonomic lateral constraint.
-    odom0_config: [false, false, false,
-                   false, false, false,
-                   true,  true,  false,
-                   false, false, false,
-                   false, false, false]
-    odom0_queue_size: 10
-    odom0_differential: false
-    odom0_relative: false
+    # Commanded speed drives prediction only. Gyro updates yaw rate.
+    use_control: true
+    stamped_control: false
+    control_timeout: 0.5
+    control_config: [true, false, false, false, false, false]
+    acceleration_limits: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    deceleration_limits: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    acceleration_gains: [4.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    deceleration_gains: [4.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
-    # Fuse gyro yaw rate independently of wheel odometry. Orientation and
-    # acceleration are intentionally excluded until calibrated.
-    imu0: /imu/ekf
+    imu0: /benchmark/imu
     imu0_config: [false, false, false,
                   false, false, false,
                   false, false, false,

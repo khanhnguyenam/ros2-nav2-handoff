@@ -2,7 +2,7 @@
 
 **Research question.** When a vehicle localizes accurately in repetitive rows, does it also travel where the agricultural task requires it to travel?
 
-[GH02 results](../results/report.pdf) · [Protocol](../results/manuscript.md)
+[GH02 results](../results/lidar_imu_gyro/report.pdf) · [Protocol](../results/lidar_imu_gyro/manuscript.md)
 
 ## How Jiang et al. evaluated 3D SLAM
 

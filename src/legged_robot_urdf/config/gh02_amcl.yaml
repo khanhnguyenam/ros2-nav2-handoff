@@ -3,7 +3,10 @@
 amcl:
   ros__parameters:
     set_initial_pose: true
-    # Shared profile previously exercised on the independent cylinder field.
+    # GH02 localization settings. Keep the generic AMCL defaults for other maps.
+    max_beams: 80
+    update_min_a: 0.035
+    min_particles: 500
     alpha1: 0.01
     alpha2: 0.01
     alpha3: 0.01

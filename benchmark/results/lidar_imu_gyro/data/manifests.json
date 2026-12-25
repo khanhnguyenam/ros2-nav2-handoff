@@ -1,0 +1,206 @@
+{
+  "ekf-20261223-173215": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/robot-datasets/gh02/gyro_control/bag",
+      "method": "ekf",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/robot-datasets/gh02/ekf-20261223-173215/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "146",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "kiss_icp-20261223-174531": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/robot-datasets/gh02/gyro_control/bag",
+      "method": "kiss_icp",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/robot-datasets/gh02/kiss_icp-20261223-174531/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "122",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "fast_lio2-20261223-170522": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/robot-datasets/gh02/gyro_control/bag",
+      "method": "fast_lio2",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/robot-datasets/gh02/fast_lio2-20261223-170522/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "177",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  },
+  "lio_sam-20261223-171836": {
+    "status": "completed",
+    "action": "replay",
+    "args": {
+      "action": "replay",
+      "dataset": "/home/jetson/robot-datasets/gh02/gyro_control/bag",
+      "method": "lio_sam",
+      "rate": 1.0,
+      "clock_hz": 100.0,
+      "play_delay": 2.0,
+      "field_survey": false,
+      "reference_map": "/home/jetson/ros2-nav2-handoff/src/legged_robot_urdf/maps/gh02_ground_truth.yaml",
+      "amcl_config": "/home/jetson/robot-datasets/gh02/lio_sam-20261223-171836/amcl_config.yaml",
+      "mapping": false,
+      "lio_config": null,
+      "lio_output": "imu"
+    },
+    "domain": "206",
+    "lock": {
+      "FAST_LIO": {
+        "url": "https://github.com/hku-mars/FAST_LIO.git",
+        "commit": "cc3c9e8b1469b33b8072764d6db2348ed6dc597f",
+        "submodules": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4 include/ikd-Tree (e2e3f4e)"
+      },
+      "LIO-SAM": {
+        "url": "https://github.com/TixiaoShan/LIO-SAM.git",
+        "commit": "237878d58de0e371b95cbcf2944d095a7bd1c70c",
+        "patch": "LIO-SAM.patch"
+      },
+      "Livox-SDK2": {
+        "url": "https://github.com/Livox-SDK/Livox-SDK2.git",
+        "commit": "c0796f04c143143899c87a773d9f6b7136453c0b"
+      },
+      "gtsam": {
+        "url": "https://github.com/borglab/gtsam.git",
+        "commit": "c57988fe554e7213c77fe379c1d7c483de26ad33"
+      },
+      "kiss-icp": {
+        "url": "https://github.com/PRBonn/kiss-icp.git",
+        "commit": "1ffa7d7512f10bfc8b1185095011fa31184019e3",
+        "patch": "kiss-icp.patch"
+      },
+      "livox_ros_driver2": {
+        "url": "https://github.com/Livox-SDK/livox_ros_driver2.git",
+        "commit": "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
+      }
+    },
+    "amcl_config_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+    "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac"
+  }
+}

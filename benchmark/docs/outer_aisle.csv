@@ -1,0 +1,8 @@
+run,status,path_m,sim_first_plan_s,wall_to_follow_s,sim_first_cmd_s,sim_near_zero_cmd_s,sim_until_result_s,follow_attempts,collision_warnings
+edge0,aborted,17.664,0.197,0.618,0.219,9.095,34.092,7,221
+edge1,aborted,16.738,0.113,0.404,0.127,1.075,26.039,1,20
+edge3,aborted,16.738,0.12,0.389,0.164,5.417,57.202,2,79
+edge5,aborted,16.968,0.132,0.418,0.141,8.498,42.105,7,222
+edge6,success,16.968,0.15,0.465,0.17,3.065,47.676,3,122
+edge7,success,16.843,0.111,0.342,0.132,1.12,35.998,2,20
+edge8,success,34.435,0.127,0.477,0.179,0.0,63.022,1,0

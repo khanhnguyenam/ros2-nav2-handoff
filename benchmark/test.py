@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent / "results/data"
+ROOT = Path(__file__).resolve().parent / "results/lidar_imu_gyro/data"
 
 
 def read(name):
@@ -13,11 +13,16 @@ def read(name):
 
 def verify_field():
     rows = read("scores")
-    assert len(rows)==8
+    assert len(rows)==4 and {r["condition"] for r in rows} == {"gyro"}
     data = np.genfromtxt(ROOT/"traces.csv",delimiter=",",names=True,dtype=None,encoding="utf8")
     times = None
     keys = set()
     for row in rows:
+        assert float(row["system_cpu_pct"]) >= float(row["cpu_pct"])
+        assert float(row["system_peak_mib"]) >= float(row["peak_mib"])
+        if row["method"] == "ekf":
+            assert row["algorithm_processes"] == "ekf_node"
+            assert "adapter" not in row["support_processes"]
         key = row["condition"],row["method"]
         assert key not in keys
         keys.add(key)
@@ -36,23 +41,13 @@ def verify_field():
     for row in read("summary"):
         e = data["error_cm"][data["method"]==row["method"]]
         np.testing.assert_allclose(float(row["amcl_rmse_cm"]),np.sqrt(np.mean(e**2)))
-    print("Verified all eight post-AMCL traces and pooled scores.")
+    print("Verified all four gyro post-AMCL traces and scores.")
 
 
 import argparse
 import importlib.util
 import unittest
 from types import SimpleNamespace
-
-
-def load_tests_modules():
-    global PointCloud2, PointField, module
-    from sensor_msgs.msg import PointCloud2, PointField
-
-    path = Path(__file__).resolve().parents[1] / "src/legged_robot_urdf/scripts/benchmark_cloud.py"
-    spec = importlib.util.spec_from_file_location("benchmark_cloud", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
 
 
 class ImuWindowTest(unittest.TestCase):
@@ -102,36 +97,103 @@ def packet(second, nanos):
 
 
 class CloudTests(unittest.TestCase):
-    setUpClass = staticmethod(load_tests_modules)
+    """Exercise installed C++ nodes on private topic names."""
+    @classmethod
+    def setUpClass(cls):
+        import os
+        import subprocess
+        from ament_index_python.packages import get_package_prefix
+        import rclpy
+        from geometry_msgs.msg import Twist
+        from sensor_msgs.msg import LaserScan
+        global PointCloud2, PointField
+        from sensor_msgs.msg import PointCloud2, PointField
+
+        rclpy.init()
+        cls.addClassCleanup(rclpy.shutdown)
+        cls.node = rclpy.create_node('cpp_regression')
+        cls.addClassCleanup(cls.node.destroy_node)
+        prefix = '/cpp_test_' + str(os.getpid())
+        folder = Path(get_package_prefix("legged_robot_urdf"))/"lib/legged_robot_urdf"
+        for name, topics in [
+            ('benchmark_cloud', ['/livox/points','/benchmark/points']),
+            ('livox_cloud_to_scan', ['/livox/points','/livox/points_filtered','/scan','/imu/data','/tf','/tf_static']),
+            ('ackermann_cmd_filter', ['/cmd_vel','/cmd_vel_safe']),
+        ]:
+            remaps = [v for t in topics for v in ('-r', t + ':=' + prefix + t)]
+            child = subprocess.Popen([str(folder/name),'--ros-args',*remaps])
+            cls.addClassCleanup(child.wait, 5)
+            cls.addClassCleanup(child.terminate)
+        cls.output, cls.scans, cls.cmds = [], [], []
+        cls.cloud = cls.node.create_publisher(PointCloud2,prefix+'/livox/points',5)
+        cls.control = cls.node.create_publisher(Twist,prefix+'/cmd_vel',5)
+        subscriptions = [
+            cls.node.create_subscription(PointCloud2,prefix+'/benchmark/points',cls.output.append,5),
+            cls.node.create_subscription(LaserScan,prefix+'/scan',cls.scans.append,rclpy.qos.qos_profile_sensor_data),
+            cls.node.create_subscription(Twist,prefix+'/cmd_vel_safe',cls.cmds.append,5),
+        ]
+        cls.spin_until(lambda: cls.cloud.get_subscription_count()==2 and
+                       cls.control.get_subscription_count()==1 and
+                       all(cls.node.count_publishers(s.topic_name) for s in subscriptions), 10)
+
+    @classmethod
+    def spin_until(cls, condition, timeout=2):
+        import time
+        import rclpy
+        limit = time.monotonic()+timeout
+        while not condition():
+            if time.monotonic()>limit:
+                raise AssertionError('Timed out waiting for C++ node')
+            rclpy.spin_once(cls.node, timeout_sec=.02)
 
     def test_acquisition_times_and_padding(self):
-        output = []
-        fake = SimpleNamespace(
-            previous=None,
-            publisher=SimpleNamespace(publish=output.append),
-            unpack=module.BenchmarkCloud.unpack,
-        )
-        module.BenchmarkCloud.receive(fake, packet(1, 0))
-        module.BenchmarkCloud.receive(fake, packet(1, 100000000))
-        self.assertEqual(len(output), 1)
-        m = output[0]
+        # Discovery may precede matching of the best-effort scan reader.
+        # Prime it with an isolated stamp outside the sweep pairing window.
+        timer = self.node.create_timer(.1, lambda: self.cloud.publish(packet(0,0)))
+        try:
+            self.spin_until(lambda: self.scans)
+        finally:
+            self.node.destroy_timer(timer)
+        self.scans.clear()
+        self.cloud.publish(packet(1,0))
+        self.cloud.publish(packet(1,100000000))
+        self.spin_until(lambda: self.output and len([s for s in self.scans if s.header.stamp.sec==1])>=2)
+        m = self.output[-1]
         self.assertEqual(len(m.data), m.row_step * m.height)
         self.assertEqual(m.width, 2)
         self.assertEqual(m.header.stamp.sec, 1)
-        dtype = np.dtype({"names": ["time"], "formats": ["<f4"], "offsets": [20], "itemsize": 24})
-        values = np.frombuffer(m.data, dtype=dtype)["time"]
-        np.testing.assert_allclose(values, [0, 0.1], atol=1e-7)
+        dtype = np.dtype({"names":["time"],"formats":["<f4"],"offsets":[20],"itemsize":24})
+        np.testing.assert_allclose(np.frombuffer(m.data,dtype=dtype)["time"], [0,.1],atol=1e-7)
+        ranges = np.asarray(self.scans[-1].ranges)
+        np.testing.assert_allclose(ranges[np.isfinite(ranges)], [np.sqrt(2)]*2)
 
     def test_time_reset_discards_pair(self):
-        output = []
-        fake = SimpleNamespace(
-            previous=None,
-            publisher=SimpleNamespace(publish=output.append),
-            unpack=module.BenchmarkCloud.unpack,
-        )
-        module.BenchmarkCloud.receive(fake, packet(2, 0))
-        module.BenchmarkCloud.receive(fake, packet(1, 0))
-        self.assertFalse(output)
+        self.output.clear()
+        for t in [2,1,1.1]:
+            self.cloud.publish(packet(int(t),round((t-int(t))*1e9)))
+        self.spin_until(lambda: self.output)
+        self.assertEqual(len(self.output),1)
+        self.assertEqual(self.output[0].header.stamp.sec,1)
+
+    def test_filter_limits_reverse_and_watchdog(self):
+        from geometry_msgs.msg import Twist
+        def command(v,w):
+            msg=Twist()
+            msg.linear.x=v
+            msg.angular.z=w
+            self.cmds.clear()
+            self.control.publish(msg)
+            self.spin_until(lambda: self.cmds)
+            return self.cmds[-1]
+        self.assertEqual(command(float('nan'),1.).linear.x,0.)
+        self.assertEqual(command(.01,1.).angular.z,0.)
+        clipped=command(1.2,2.)
+        self.assertAlmostEqual(clipped.linear.x,.8)
+        self.assertAlmostEqual(clipped.angular.z,.8/1.51)
+        self.assertEqual(command(-.3,0.).linear.x,0.)
+        self.assertEqual(command(.2,0.).linear.x,.2)
+        self.spin_until(lambda: len(self.cmds)>1)
+        self.assertEqual(self.cmds[-1].linear.x,0.)
 
 
 def row(kind, t, p, q=(0, 0, 0, 1)):

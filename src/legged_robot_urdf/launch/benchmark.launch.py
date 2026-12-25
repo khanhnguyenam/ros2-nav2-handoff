@@ -67,6 +67,8 @@ def generate_launch_description():
     share = get_package_share_directory("legged_robot_urdf")
     arguments = {
         "estimator": "ekf",
+        "fast_lio_diagnostics": "False",
+        "ekf_control": "/cmd_vel_safe",
         "lio_config": "",
         "amcl_config": "",
         "lio_output": "imu",
@@ -79,7 +81,7 @@ def generate_launch_description():
         "gui": "False",
         "rviz": "False",
         "output_dir": "",
-        "gyro_std": "0.0",
+        "gyro_std": "0.005",
         "accel_std": "0.0",
         "seed": "7",
         "x": "2.3395",

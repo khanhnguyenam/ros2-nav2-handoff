@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 import sqlite3
+import re
 
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -14,8 +15,15 @@ from .metrics import trajectory, interpolate, global_estimates
 from .paths import study_state, recorded_bag, RUN, OUT, ROBOT, METHODS, CASES, NATIVE, MAP, PROFILE, R, read, digest, save
 
 def audit(bag):
-    """Verify all receipt timestamps and serialized truth across both recordings."""
+    """Verify all receipt timestamps and serialized truth for the shared recording."""
     with sqlite3.connect(next(bag.glob('*.db3')).as_uri()+'?mode=ro',uri=True) as db:
+        topics = {r[0] for r in db.execute("SELECT name FROM topics")}
+        control = '/benchmark/control' if '/benchmark/control' in topics else '/cmd_vel_safe'
+        if topics != {'/benchmark/imu','/benchmark/points','/benchmark/ground_truth','/livox/points',control}:
+            raise ValueError(f'Unexpected sensor set {topics}')
+        commands = db.execute('SELECT count(*) FROM messages JOIN topics ON topics.id=topic_id WHERE name=?',(control,)).fetchone()[0]
+        if not commands:
+            raise ValueError('Empty control stream')
         h = hashlib.sha256()
         for row in db.execute('SELECT id,topic_id,timestamp FROM messages ORDER BY id'):
             h.update(str(row).encode())
@@ -23,7 +31,7 @@ def audit(bag):
         for payload, in db.execute("SELECT data FROM messages WHERE topic_id=(SELECT id FROM topics WHERE name='/benchmark/ground_truth') ORDER BY id"):
             truth.update(payload)
         count = db.execute("SELECT count(*) FROM messages WHERE topic_id=(SELECT id FROM topics WHERE name='/benchmark/ground_truth')").fetchone()[0]
-        return dict(timing=h.hexdigest(),truth=truth.hexdigest(),truth_count=count)
+        return dict(control_samples=commands,timing=h.hexdigest(),truth=truth.hexdigest(),truth_count=count)
 
 
 def load(folder, method, bag):
@@ -56,16 +64,44 @@ def load(folder, method, bag):
 
 
 def resources(folder, method):
+    """Sum simultaneous RSS first. Both scopes use identical sampling windows."""
+    names = {int(pid): name for name, pid in re.findall(
+        r"\[([\w.]+)-\d+\]: process started with pid \[(\d+)\]",
+        (folder/'estimator.log').read_text())}
+    native = {pid for pid, name in names.items() if name.startswith(NATIVE[method])}
+    projection = 'livox_cloud_to_scan' if 'livox_cloud_to_scan' in names.values() else 'livox_cloud_to_scan.py'
+    support = {'robot_state_publisher', projection}
+    if 'component_container_isolated' in names.values():
+        support.add('component_container_isolated')
+    else:
+        support.update(('map_server', 'amcl', 'lifecycle_manager'))
+    if method != 'ekf':
+        support.add('estimator_adapter')
+    elif any(n.startswith(('kiss_icp','estimator_adapter','imu_covariance')) for n in names.values()):
+        raise ValueError('EKF must run independently')
+    system = native | {pid for pid, name in names.items() if name in support}
+    if len(native) != (4 if method=='lio_sam' else 1) or support - set(names.values()):
+        raise ValueError(f'Unexpected process set for {method}: {names}')
     groups = []
-    for line in (folder/'resources.jsonl').read_text().splitlines():
-        r = json.loads(line)
-        if not r['name'].startswith(NATIVE[method]):
-            continue
-        if not groups or r['wall']-groups[-1][0]>.3:
-            groups.append([r['wall'],0.,0.])
-        groups[-1][1] += r['cpu_percent']
-        groups[-1][2] += r['rss_bytes']/2**20
-    return dict(cpu_pct=np.mean(np.array(groups)[:,1]),peak_mib=max(g[2] for g in groups))
+    with (folder/'resources.jsonl').open() as stream:
+        for line in stream:
+            r = json.loads(line)
+            if r['pid'] not in system:
+                continue
+            if not groups or r['wall']-groups[-1][0] > .3:
+                groups.append((r['wall'], {}))
+            groups[-1][1][r['pid']] = (r['cpu_percent'], r['rss_bytes']/2**20)
+    periods = [g for _,g in groups if system <= g.keys()]
+    if len(periods) < 0.95*len(groups) or not periods:
+        raise ValueError(f'Incomplete resource samples for {method}')
+    def aggregate(pids):
+        data = np.array([[g[p] for p in sorted(pids)] for g in periods]).sum(axis=1)
+        return data[:,0].mean(), data[:,1].max()
+    cpu, rss = aggregate(native)
+    total, peak = aggregate(system)
+    return dict(cpu_pct=cpu,peak_mib=rss,system_cpu_pct=total,system_peak_mib=peak,
+                resource_samples=len(periods),algorithm_processes='|'.join(sorted(names[p] for p in native)),
+                support_processes='|'.join(sorted(support)))
 
 
 def rms(x):
@@ -81,14 +117,8 @@ def body(xy,yaw):
 def evaluate():
     OUT.mkdir(parents=True,exist_ok=True)
     states = {c:study_state(RUN/d/'state.json') for c,d in CASES.items()}
-    clean = Path(states['clean']['runs']['capture'])
-    noisy = Path(states['noisy']['runs']['capture'])
-    if Path(states['noisy']['source'])!=clean:
-        raise ValueError('Wrong noise source')
-    hashes = audit(clean/'bag')
-    if hashes!=audit(noisy/'bag'):
-        raise ValueError('Timing or truth mismatch')
-    noise = read(noisy/'bag/coherence.json')
+    gyro = Path(states['gyro']['runs']['capture'])
+    hashes = audit(gyro/'bag')
     data, details = {}, {}
     grid = truth = None
     for case,state in states.items():
@@ -102,7 +132,7 @@ def evaluate():
             grid = loaded
             data[case,m] = glob
             details[case,m] = dict(condition=case,method=m,**info,**resources(folder,m))
-            if case=='clean' and len(gt[0])==hashes['truth_count']:
+            if case=='gyro' and len(gt[0])==hashes['truth_count']:
                 truth = gt
     # Use one full truth stream, shared by every estimator.
     if truth is None:
@@ -125,7 +155,7 @@ def evaluate():
     ticks = np.rint((t-t[0])*10).astype(int)
     _,i,j = np.intersect1d(ticks+10,ticks,return_indices=True)
     rel = body(p[j]-p[i],gy[i])
-    route = np.loadtxt(clean/'survey/route.csv',delimiter=',',skiprows=1)
+    route = np.loadtxt(gyro/'survey/route.csv',delimiter=',',skiprows=1)
     route_dist = cKDTree(route).query(p)[0]
     turn = (p[:,0]<3)|(p[:,0]>22.5)
     turn &= ~((p[:,1]<-8) & (p[:,0]<3))
@@ -154,11 +184,11 @@ def evaluate():
         for key,z in traces.items():
             w.writerows([*key,*v] for v in z)
     np.savetxt(OUT/'tracking.csv',np.c_[t,p,route_dist],delimiter=',',header='time_s,x_m,y_m,nearest_reference_sample_m',comments='')
-    shutil.copy2(clean/'survey/route.csv',OUT/'route.csv')
+    shutil.copy2(gyro/'survey/route.csv',OUT/'route.csv')
     save('scores.csv',scores)
     save('sections.csv',sections)
-    study = dict(**hashes,noise=noise,map_sha256=digest(MAP),amcl_sha256=digest(PROFILE),
-                 capture=clean.name,common_samples=len(t),common_pct=valid.mean()*100,start_s=t[0],end_s=t[-1],
+    study = dict(**hashes,capture_manifest=read(gyro/"manifest.json"),map_sha256=digest(MAP),amcl_sha256=digest(PROFILE),
+                 capture=gyro.name,common_samples=len(t),common_pct=valid.mean()*100,start_s=t[0],end_s=t[-1],
                  distance_m=np.linalg.norm(np.diff(p,axis=0),axis=1).sum(),route_rms_cm=100*rms(route_dist))
     (OUT/'study.json').write_text(json.dumps(study,indent=2))
     manifests = {r['run']: read(RUN/r['run']/'manifest.json') for r in scores}

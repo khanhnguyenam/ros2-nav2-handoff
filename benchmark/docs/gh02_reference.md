@@ -2,7 +2,7 @@
 
 The complete survey traversed five crop aisles and both outer lanes of the GH02 1900 mm greenhouse. The 2D occupancy reference uses instantaneous LiDAR returns transformed with independently logged Gazebo model poses. The survey controller also uses truth. EKF runs as part of simulation bringup but its outputs do not enter the controller or map construction. SLAM, AMCL and Nav2 were disabled during collection.
 
-[Map and complete trajectory](../results/figures/gh02_reference.png) · [Nav2 map configuration](../../src/legged_robot_urdf/maps/gh02_ground_truth.yaml) · [Map image](../../src/legged_robot_urdf/maps/gh02_ground_truth.pgm) · [Provenance and validation](../../src/legged_robot_urdf/maps/gh02_ground_truth.json)
+[Map and complete trajectory](gh02_reference.png) · [Nav2 map configuration](../../src/legged_robot_urdf/maps/gh02_ground_truth.yaml) · [Map image](../../src/legged_robot_urdf/maps/gh02_ground_truth.pgm) · [Provenance and validation](../../src/legged_robot_urdf/maps/gh02_ground_truth.json)
 
 | Quantity | Measured value |
 |---|---|

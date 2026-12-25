@@ -2,9 +2,9 @@
   ros__parameters:
     feature_extract_enable: false
     point_filter_num: 1
-    max_iteration: 4
-    filter_size_surf: 0.15
-    filter_size_map: 0.15
+    max_iteration: 2
+    filter_size_surf: 0.18
+    filter_size_map: 0.20
     cube_side_length: 60.0
     common.lid_topic: /benchmark/points
     common.imu_topic: /benchmark/imu
@@ -24,9 +24,10 @@
     mapping.extrinsic_est_en: false
     mapping.extrinsic_T: [0.72, 0.0, 0.0]
     mapping.extrinsic_R: [1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0]
-    publish.path_en: true
-    publish.scan_publish_en: true
+    # Set fast_lio_diagnostics:=True at launch to export the 3D map, scans and path.
+    publish.path_en: false
+    publish.scan_publish_en: false
     publish.dense_publish_en: false
     publish.scan_bodyframe_pub_en: false
-    publish.map_en: true
+    publish.map_en: false
     pcd_save.pcd_save_en: false

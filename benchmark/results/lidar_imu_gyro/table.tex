@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrr}
+\hline
+Estimator & XY RMSE & XY P95 & Yaw RMSE & CPU & Peak RSS \\
+ & cm & cm & deg & \% core & MiB \\
+\hline
+EKF & \textbf{3.85} & \textbf{6.68} & \textbf{0.370} & \textbf{9.63} & \textbf{26.64} \\
+KISS-ICP & 4.56 & 9.69 & 0.444 & 48.57 & 41.71 \\
+FAST-LIO2 & 4.45 & 8.30 & 0.392 & 48.57 & 345.24 \\
+LIO-SAM & 36.41 & 95.67 & 1.818 & 93.08 & 304.73 \\
+\hline
+\end{tabular}

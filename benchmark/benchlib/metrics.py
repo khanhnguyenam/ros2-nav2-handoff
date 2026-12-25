@@ -395,7 +395,7 @@ def measure(folder):
     imu = []
     with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as conn:
         for (data,) in conn.execute(
-            "SELECT data FROM messages WHERE topic_id=(SELECT id FROM topics WHERE name='/imu/data') ORDER BY timestamp"
+            "SELECT data FROM messages WHERE topic_id=(SELECT id FROM topics WHERE name='/benchmark/imu') ORDER BY timestamp"
         ):
             m = deserialize_message(data, Imu)
             ts = m.header.stamp.sec + m.header.stamp.nanosec * 1e-9

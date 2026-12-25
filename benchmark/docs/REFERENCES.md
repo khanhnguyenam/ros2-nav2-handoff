@@ -44,3 +44,18 @@ Nav2 Humble AMCL initialization. [amcl_node.cpp source](https://api.nav2.org/nav
 Nav2 Regulated Pure Pursuit configuration and controller assumptions. [RPP](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/controller_plugins/configuring_regulated_pp/) and [navigation tuning guide](https://docs.nav2.org/rolling/configuration_and_development/tuning_guide/). Used when aligning the planar control origin with the rear axle and removing in-place spin recovery.
 
 Gazebo Fortress Ackermann model parameters. [AckermannSteering API](https://gazebosim.org/api/sim/6/classignition_1_1gazebo_1_1systems_1_1AckermannSteering.html). Used for wheelbase, kingpin spacing, steering limit and feasible curvature checks.
+
+## Adaptive headland planning
+
+- [Nav2 constrained smoother configuration](https://docs.nav2.org/configuration/packages/configuring-constrained-smoother.html) and [Humble implementation notes](https://github.com/ros-navigation/navigation2/blob/humble/nav2_constrained_smoother/README.md). Evaluated as an alternative for curvature and obstacle costs. The deployed headland action constructs its own curvature profile.
+- [Nav2 Humble footprint collision checker](https://github.com/ros-navigation/navigation2/blob/humble/nav2_costmap_2d/src/footprint_collision_checker.cpp) and [Regulated Pure Pursuit controller](https://github.com/ros-navigation/navigation2/blob/humble/nav2_regulated_pure_pursuit_controller/src/regulated_pure_pursuit_controller.cpp). Controller collision checks remain active.
+
+## Parallel steering and three-point turns
+
+- [Gazebo Sim 6 AckermannSteering source, lines 680–735](https://github.com/gazebosim/gz-sim/blob/ign-gazebo6/src/systems/ackermann_steering/AckermannSteering.cc#L680-L735). Turning radius clamp, left and right joint targets, wheel speeds and proportional steering response.
+
+## Hybrid A*, trajectory optimization and model predictive control
+
+- [Dolgov et al., Practical Search Techniques in Path Planning for Autonomous Driving](https://ai.stanford.edu/~ddolgov/papers/dolgov_gpp_stair08.pdf) — hybrid search and nonlinear refinement.
+- [Kong et al., Kinematic and dynamic vehicle models for autonomous driving control design](https://www.research-collection.ethz.ch/items/fc80b713-96b1-43f3-b546-3fc0a5eb500b) — bicycle model and predictive tracking.
+- [Nav2 Constrained Smoother](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/smoother_plugins/constrained_smoother/configuring_constrained_smoother/) — Ceres objective and computational trade-offs. The integration uses the installed Humble plugin and its action ports.

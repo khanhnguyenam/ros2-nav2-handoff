@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Decimate 1 kHz Gazebo IMU samples before injecting seeded noise at 100 Hz."""
 
-import copy
 import numpy as np
 import rclpy
 from rclpy.node import Node
@@ -14,7 +13,7 @@ class Sensor(Node):
         super().__init__("benchmark_imu")
         for name, value in [
             ("seed", 7),
-            ("gyro_std", 0.0),
+            ("gyro_std", 0.005),
             ("accel_std", 0.0),
             ("gyro_bias_walk", 0.0),
             ("accel_bias_walk", 0.0),
@@ -52,7 +51,7 @@ class Sensor(Node):
         get = lambda n: float(self.get_parameter(n).value)
         self.gb += self.rng.normal(0, get("gyro_bias_walk") * np.sqrt(dt), 3)
         self.ab += self.rng.normal(0, get("accel_bias_walk") * np.sqrt(dt), 3)
-        m = copy.deepcopy(msg)
+        m = msg
         for key, std, bias in [
             ("angular_velocity", get("gyro_std"), self.gb),
             ("linear_acceleration", get("accel_std"), self.ab),

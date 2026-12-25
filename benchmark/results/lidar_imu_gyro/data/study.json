@@ -1,0 +1,28 @@
+{
+  "control_samples": 5934,
+  "timing": "9700cd71f29e6f0ed4243537e8ee13596bb7727700cd4cd9b9584def901df8ce",
+  "truth": "9a3e40aa55fedf0c15fdf64262aeb9d9852444361b56fe012005f53a30a24898",
+  "truth_count": 58807,
+  "capture_manifest": {
+    "status": "completed",
+    "source": "parallel_validation_drive-20261223-111336",
+    "seed": 7,
+    "gyro_std": 0.005,
+    "controls": 5934,
+    "samples": 77009,
+    "std_xyz": [
+      0.004997027618036348,
+      0.0050096799817442835,
+      0.00501362396513351
+    ]
+  },
+  "map_sha256": "53ee1f34e863aebba34163aab8c3e00e5104f5ba14d6b84707c5c580baa69eac",
+  "amcl_sha256": "07ef35a628f27864ee1a44603997f2156b4799f640bb6d12112c054fe271e382",
+  "capture": "gyro_control",
+  "common_samples": 7688,
+  "common_pct": 99.83119075444748,
+  "start_s": 1.211,
+  "end_s": 769.9110000000001,
+  "distance_m": 189.58519177806173,
+  "route_rms_cm": 2.2375337438468232
+}

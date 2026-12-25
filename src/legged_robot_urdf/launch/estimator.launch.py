@@ -1,4 +1,4 @@
-"""One estimator owns odom -> base_link. Algorithms are upstream executables."""
+"""One estimator owns odom -> rear_axle. Algorithms are upstream executables."""
 import os
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
@@ -16,8 +16,11 @@ def setup(context):
     share=get_package_share_directory('legged_robot_urdf')
     config=lambda name:os.path.join(share,'config',name)
     if method=='ekf':
-        return [Node(package='legged_robot_urdf',executable='imu_covariance.py',remappings=[('/imu/data','/benchmark/imu')] if bench else [],parameters=[{'use_sim_time':sim}]),
-                Node(package='robot_localization',executable='ekf_node',name='ekf_filter_node',parameters=[config('ekf.yaml'),{'use_sim_time':sim}],output='screen')]
+        return [Node(package='robot_localization', executable='ekf_node',
+                     name='ekf_filter_node', output='screen',
+                     parameters=[config('ekf.yaml'), {'use_sim_time':sim}],
+                     remappings=[('cmd_vel', LaunchConfiguration('ekf_control')),
+                                 ('/benchmark/imu', '/benchmark/imu' if bench else '/imu/data')])]
     native=[('/tf','/benchmark/upstream_tf')]
     if method=='kiss_icp':
         nodes=[Node(package='kiss_icp',executable='kiss_icp_node',name='kiss_icp_node',
@@ -26,6 +29,9 @@ def setup(context):
         offset=[0.,0.,0.]
     elif method=='fast_lio2':
         overrides = {'use_sim_time':sim}
+        if LaunchConfiguration('fast_lio_diagnostics').perform(context).lower() == 'true':
+            overrides.update({'publish.path_en': True, 'publish.scan_publish_en': True,
+                              'publish.map_en': True})
         nodes=[Node(package='fast_lio',executable='fastlio_mapping',name='fastlio_mapping',
              parameters=[config('fast_lio2.yaml'),overrides],remappings=native+[('/Odometry','/benchmark/upstream_odom')],output='screen')]
         offset=[0.,0.,.05]
@@ -37,13 +43,15 @@ def setup(context):
                for name in ('imageProjection','featureExtraction','imuPreintegration','mapOptimization')]
         offset=[.72,0.,.05]
     else:raise ValueError('estimator must be ekf, kiss_icp, fast_lio2 or lio_sam')
-    nodes.append(Node(package='legged_robot_urdf',executable='estimator_adapter.py',
+    nodes.append(Node(package='legged_robot_urdf',executable='estimator_adapter',
        parameters=[{'body_offset':offset,'predict_mapping':method=='lio_sam' and lio_output=='predicted','stamp_at_scan_end':method=='kiss_icp','use_sim_time':sim}],output='screen'))
     return nodes
 
 
 def generate_launch_description():
     return LaunchDescription([DeclareLaunchArgument('estimator',default_value='ekf'),
-        DeclareLaunchArgument('use_sim_time',default_value='True'),DeclareLaunchArgument('benchmark_inputs',default_value='False'),
+        DeclareLaunchArgument('use_sim_time',default_value='True'),DeclareLaunchArgument('benchmark_inputs',default_value='True'),
+        DeclareLaunchArgument('fast_lio_diagnostics', default_value='False'),
+        DeclareLaunchArgument('ekf_control', default_value='/cmd_vel_safe'),
         DeclareLaunchArgument('lio_config',default_value=''),DeclareLaunchArgument('lio_output',default_value='imu'),
         OpaqueFunction(function=setup)])

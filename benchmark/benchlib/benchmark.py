@@ -28,9 +28,6 @@ TOPICS = [
     "/benchmark/points",
     "/benchmark/ground_truth",
     "/livox/points",
-    "/imu/data",
-    "/odom/raw",
-    "/joint_states",
 ]
 
 
@@ -132,6 +129,7 @@ def save(root, folder):
     for pattern in (
         "src/legged_robot_urdf/**/*.py",
         "src/legged_robot_urdf/**/*.cpp",
+        "src/legged_robot_urdf/**/*.hpp",
         "src/legged_robot_urdf/**/*.yaml",
         "src/legged_robot_urdf/**/*.urdf",
         "src/legged_robot_urdf/**/*.sdf",
@@ -232,7 +230,7 @@ def trial():
     r.add_argument("--lio-config", type=Path)
     r.add_argument("--lio-output", choices=["imu", "mapping", "predicted"], default="imu")
     a = p.parse_args()
-    session = Session(minimum_available_gb=1.5 if a.action == "replay" else 2.0)
+    session = Session(minimum_available_gb=1.5 if a.action == "replay" else 1.0)
     session.__enter__()
     atexit.register(session.__exit__, None, None, None)
     stamp = time.strftime("%Y%m%d-%H%M%S")
@@ -286,14 +284,13 @@ def trial():
                     "gui:=False",
                     "nav:=False",
                     "x:=2.3395", "y:=-8.085",
-                    "output_dir:=" + str(folder / "baseline"),
                 ],
                 folder / "simulation.log",
                 env,
             )
             processes.append(sim)
             bag = launch(
-                ["ros2", "bag", "record", "--use-sim-time", "-o", str(folder / "bag"), *(t for t in TOPICS if t != "/imu/data")],
+                ["ros2", "bag", "record", "--use-sim-time", "-o", str(folder / "bag"), *TOPICS, "/cmd_vel_safe"],
                 folder / "record.log",
                 env,
             )
@@ -305,7 +302,7 @@ def trial():
                 env,
             )
             processes.append(drive)
-            code = session.wait(drive, timeout=2400)
+            code = session.wait(drive, timeout=7200)
             if code:
                 raise RuntimeError("Drive failed; see drive.log")
         else:
@@ -337,6 +334,7 @@ def trial():
                     "legged_robot_urdf",
                     "benchmark.launch.py",
                     "simulation:=False",
+                    "ekf_control:=/benchmark/control",
                     "nav:=False",
                     "estimator:=" + a.method,
                     "mapping:=" + str(a.mapping),
@@ -355,6 +353,10 @@ def trial():
                 else:
                     raise RuntimeError("Map server or AMCL failed to activate")
             time.sleep(4)
+            bag_info = (a.dataset / 'metadata.yaml').read_text()
+            control = '/benchmark/control' if '/benchmark/control' in bag_info else '/cmd_vel_safe'
+            if control not in bag_info:
+                raise ValueError('Missing control input for standalone EKF study')
             play = launch(
                 [
                     "ros2",
@@ -366,7 +368,8 @@ def trial():
                     "--rate",
                     str(a.rate),
                     "--topics",
-                    *(topic for topic in TOPICS if topic != "/imu/data"),
+                    *TOPICS, control,
+                    *(["--remap", "/cmd_vel_safe:=/benchmark/control"] if control == "/cmd_vel_safe" else []),
                 ],
                 folder / "play.log",
                 env,

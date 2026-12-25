@@ -1,0 +1,3 @@
+<library path="segmented_controller">
+  <class name="steering/SegmentedController" type="steering::SegmentedController" base_class_type="nav2_core::Controller"/>
+</library>

@@ -3,13 +3,13 @@ import csv, hashlib, json
 HERE = Path(__file__).resolve().parents[1]
 import os
 RUN = Path(os.environ.get("ROBOT_DATA_ROOT", Path.home() / "robot-datasets")).expanduser().absolute() / "gh02"
-RESULTS = HERE / 'results'
+RESULTS = HERE / 'results' / 'lidar_imu_gyro'
 OUT = RESULTS / 'data'
 FIG = RESULTS / 'figures'
 ROBOT = HERE.parent / 'src/legged_robot_urdf'
-METHODS = {'ekf':'Wheel + IMU EKF', 'kiss_icp':'KISS-ICP', 'fast_lio2':'FAST-LIO2', 'lio_sam':'LIO-SAM'}
+METHODS = {'ekf':'EKF', 'kiss_icp':'KISS-ICP', 'fast_lio2':'FAST-LIO2', 'lio_sam':'LIO-SAM'}
 COLORS = ['#315b88','#b36512','#008778','#974b70']
-CASES = {'clean':'gh02_study','noisy':'gh02_noise'}
+CASES = {'gyro':'gyro_control'}
 NATIVE = dict(ekf='ekf_node',kiss_icp='kiss_icp_node',fast_lio2='fastlio_mapping',lio_sam='lio_sam_')
 MAP = ROBOT/'maps/gh02_ground_truth.pgm'
 PROFILE = ROBOT/'config/gh02_amcl.yaml'

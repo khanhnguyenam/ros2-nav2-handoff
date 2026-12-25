@@ -13,18 +13,28 @@ LANES = [-8.085, -5.5, -2.75, 0., 2.75, 5.5, 8.085]
 
 
 def route():
+    """Independent full-site drive with two quarter turns per headland."""
+    lanes = [LANES[k] for k in (0, 2, 5, 3, 1, 4, 6)]
+    radius = 2.
     parts = []
-    for i, y in enumerate(LANES):
-        sign = (-1) ** i
+    for i, y in enumerate(lanes):
+        sign = (-1)**i
         start = 2. if i == 0 else (3. if sign == 1 else 22.5)
         end = 22.5 if sign == 1 else 3.
         x = np.linspace(start, end, int(abs(end-start)/.05)+1)
         parts.append(np.c_[x, np.full(len(x), y)])
-        if i < len(LANES)-1:
-            radius = (LANES[i+1]-y)/2
-            a = np.linspace(-math.pi/2, math.pi/2, 90)[1:]
-            parts.append(np.c_[end+sign*radius*np.cos(a),
-                               y+radius*(1+np.sin(a))])
+        if i == len(lanes)-1:
+            break
+        dy = lanes[i+1]-y
+        side = np.sign(dy)
+        gap = abs(dy)-2*radius
+        if gap < 0:
+            raise ValueError("Lane spacing cannot fit both turns")
+        a = np.linspace(0., math.pi/2, 64)
+        first = np.c_[end+sign*radius*np.sin(a), y+side*radius*(1-np.cos(a))]
+        second = np.c_[end+sign*radius*np.cos(a), lanes[i+1]-side*radius*(1-np.sin(a))]
+        parts.extend([first[1:], np.linspace(first[-1], second[0], math.ceil(gap/.05)+1)[1:],
+                      second[1:-1]])
     return np.vstack(parts)
 
 
@@ -94,8 +104,8 @@ def collect(dest):
                 else:
                     dx,dy=path[min(idx+13,len(path)-1)]-rear
                     curvature=2*(dy*math.cos(yaw)-dx*math.sin(yaw))/(dx*dx+dy*dy)
-                    cmd.linear.x=.4
-                    cmd.angular.z=float(np.clip(.4*curvature,-.5,.5))
+                    cmd.linear.x=.19 if rear[0] < 4 or rear[0] > 21.5 else .30
+                    cmd.angular.z=float(cmd.linear.x*np.clip(curvature,-1/1.51,1/1.51))
             pub.publish(cmd)
             if not track or t-track[-1][0]>=.099:
                 track.append([t,x,y,yaw,rear[0],rear[1],idx,err,cmd.linear.x,cmd.angular.z])
@@ -207,7 +217,7 @@ def build(dest):
     a.scatter(track[-1,1],track[-1,2],s=80,marker='*',color='#a63e27',label='Finish')
     a.set(xlabel='Gazebo world X (m)',ylabel='Gazebo world Y (m)',title='GH02 — Ground-truth-pose LiDAR reference map',aspect='equal')
     a.legend(loc='upper left',fontsize=9)
-    f.tight_layout();f.savefig(ROOT/'benchmark/results/figures/gh02_reference.png',dpi=180)
+    f.tight_layout();f.savefig(ROOT/'benchmark/docs/gh02_reference.png',dpi=180)
     print(json.dumps(summary,indent=2))
 
 

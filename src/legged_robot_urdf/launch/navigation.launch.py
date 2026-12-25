@@ -1,4 +1,5 @@
 from pathlib import Path
+import atexit
 import os
 import tempfile
 
@@ -26,6 +27,8 @@ def launch_nav2(context):
     params = {}
     for name in ('nav2.yaml', 'amcl.yaml', 'slam.yaml'):
         params.update(yaml.safe_load((config_dir / name).read_text()))
+    params['controller_server']['ros__parameters']['FollowPath']['tracking'] = (
+        LaunchConfiguration('tracking').perform(context))
     bt = params['bt_navigator']['ros__parameters']
     for key in ('default_nav_to_pose_bt_xml', 'default_nav_through_poses_bt_xml'):
         bt[key] = str(config_dir / bt[key])
@@ -34,13 +37,33 @@ def launch_nav2(context):
         with open(amcl_config, encoding='utf-8') as stream:
             params['amcl']['ros__parameters'].update(yaml.safe_load(stream)['amcl']['ros__parameters'])
 
+    # GH02 uses Gazebo world coordinates. The rear axle is behind the body origin.
+    if amcl_config and Path(amcl_config).resolve() == (config_dir / 'gh02_amcl.yaml').resolve():
+        import math
+        yaw = float(LaunchConfiguration('yaw').perform(context))
+        params['amcl']['ros__parameters']['initial_pose'].update(
+            x=float(LaunchConfiguration('x').perform(context)) - 0.3395 * math.cos(yaw),
+            y=float(LaunchConfiguration('y').perform(context)) - 0.3395 * math.sin(yaw),
+            yaw=yaw,
+        )
+
     configured_file = tempfile.NamedTemporaryFile(
         mode='w', prefix='steering_nav2_', suffix='.yaml', delete=False
     )
     yaml.safe_dump(params, configured_file, sort_keys=False)
     configured_file.close()
 
+    costmap = params['global_costmap']['global_costmap']['ros__parameters']
     return [
+        Node(
+            package='legged_robot_urdf', executable='headland_planner.py',
+            parameters=[{
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+                'footprint': ParameterValue(costmap['footprint'], value_type=str),
+                'padding': costmap['footprint_padding'],
+                'radius': params['planner_server']['ros__parameters']['GridBased']['minimum_turning_radius'],
+            }],
+        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 os.path.join(nav2_share, 'launch', 'bringup_launch.py')
@@ -55,6 +78,29 @@ def launch_nav2(context):
             }.items(),
         )
     ]
+
+
+def aisle_view(default_view):
+    # Hide only RViz overlays. Nav2 still consumes both costmaps.
+    view = yaml.safe_load(Path(default_view).read_text())
+    overlays = {'/global_costmap/costmap', '/local_costmap/costmap', '/downsampled_costmap'}
+    for group in view['Visualization Manager']['Displays']:
+        for display in group.get('Displays', []):
+            topic = display.get('Topic', {}).get('Value')
+            if topic in overlays:
+                display.update({'Enabled': False, 'Value': False})
+            if topic == '/plan':
+                display.update({'Name': 'Original plan', 'Enabled': False, 'Value': False})
+    view['Visualization Manager']['Displays'].append({
+        'Class': 'rviz_default_plugins/MarkerArray', 'Name': 'Maneuver (green forward, orange reverse)',
+        'Enabled': True, 'Value': True, 'Namespaces': {},
+        'Topic': {'Value': '/maneuver_plan', 'Depth': 1, 'History Policy': 'Keep Last',
+                  'Reliability Policy': 'Reliable', 'Durability Policy': 'Volatile'},
+    })
+    with tempfile.NamedTemporaryFile(mode='w', suffix='.rviz', delete=False) as output:
+        atexit.register(Path(output.name).unlink, missing_ok=True)
+        yaml.safe_dump(view, output, sort_keys=False)
+    return output.name
 
 
 def generate_launch_description():
@@ -87,16 +133,19 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        DeclareLaunchArgument('tracking', default_value='mpc', choices=['mpc', 'pid', 'rpp']),
+        DeclareLaunchArgument('fast_lio_diagnostics', default_value='False'),
+        DeclareLaunchArgument('ekf_control', default_value='/cmd_vel_safe'),
         DeclareLaunchArgument('estimator', default_value='ekf'),
         DeclareLaunchArgument('amcl_config', default_value=os.path.join(bringup_share, 'config', 'gh02_amcl.yaml')),
         DeclareLaunchArgument('lio_config', default_value=''),
         DeclareLaunchArgument('lio_output', default_value='imu'),
         DeclareLaunchArgument('simulation', default_value='True'),
         DeclareLaunchArgument('gui', default_value='True'),
-        DeclareLaunchArgument('benchmark_inputs', default_value=PythonExpression(["'", LaunchConfiguration('estimator'), "' != 'ekf'"])),
+        DeclareLaunchArgument('benchmark_inputs', default_value='True'),
         DeclareLaunchArgument('nav', default_value='True'),
         DeclareLaunchArgument('nav_composition', default_value='False'),
-        DeclareLaunchArgument('gyro_std', default_value='0.0'),
+        DeclareLaunchArgument('gyro_std', default_value='0.005'),
         DeclareLaunchArgument('accel_std', default_value='0.0'),
         DeclareLaunchArgument('seed', default_value='7'),
         DeclareLaunchArgument('world', default_value=default_world),
@@ -105,7 +154,7 @@ def generate_launch_description():
         DeclareLaunchArgument('slam', default_value='False'),
         DeclareLaunchArgument('rviz', default_value='True'),
         DeclareLaunchArgument('x', default_value='2.3395'),
-        DeclareLaunchArgument('y', default_value='-8.085'),
+        DeclareLaunchArgument('y', default_value='0.0'),
         DeclareLaunchArgument('z', default_value='0.98'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
 
@@ -165,7 +214,7 @@ def generate_launch_description():
             output='screen',
         ),
 
-        Node(package='legged_robot_urdf', executable='benchmark_cloud.py',
+        Node(package='legged_robot_urdf', executable='benchmark_cloud',
              remappings=[('/livox/points', '/livox/points_filtered')],
              condition=IfCondition(PythonExpression(["'", LaunchConfiguration('benchmark_inputs'), "'.lower() == 'true' and '", LaunchConfiguration('simulation'), "'.lower() == 'true'"])),
              parameters=[{'use_sim_time': use_sim_time}], output='screen'),
@@ -179,7 +228,7 @@ def generate_launch_description():
         # PointCloud2 stream stays available independently for RViz.
         Node(
             package='legged_robot_urdf',
-            executable='livox_cloud_to_scan.py',
+            executable='livox_cloud_to_scan',
             name='livox_cloud_to_scan',
             remappings=[('/imu/data', PythonExpression(["'/benchmark/imu' if '", LaunchConfiguration('benchmark_inputs'), "'.lower() == 'true' else '/imu/data'"]))],
             parameters=[{
@@ -198,7 +247,7 @@ def generate_launch_description():
 
         Node(
             package='legged_robot_urdf',
-            executable='ackermann_cmd_filter.py',
+            executable='ackermann_cmd_filter',
             name='ackermann_cmd_filter',
             parameters=[{
                 'minimum_turning_speed': 0.05,
@@ -210,6 +259,8 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(bringup_share, 'launch', 'estimator.launch.py')),
             launch_arguments={'estimator': LaunchConfiguration('estimator'),
+                              'fast_lio_diagnostics': LaunchConfiguration('fast_lio_diagnostics'),
+                              'ekf_control': LaunchConfiguration('ekf_control'),
                               'lio_config': LaunchConfiguration('lio_config'),
                               'lio_output': LaunchConfiguration('lio_output'),
                               'use_sim_time': use_sim_time,
@@ -221,7 +272,7 @@ def generate_launch_description():
         Node(
             package='rviz2',
             executable='rviz2',
-            arguments=['-d', rviz_path],
+            arguments=['-d', aisle_view(rviz_path)],
             parameters=[{'use_sim_time': use_sim_time}],
             condition=IfCondition(LaunchConfiguration('rviz')),
             output='screen',

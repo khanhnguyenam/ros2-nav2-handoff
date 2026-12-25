@@ -217,10 +217,10 @@
     <axis
       xyz="0 0 1" />
     <limit
-      lower="-1.0472"
-      upper="1.0472"
+      lower="-0.436332"
+      upper="0.436332"
       effort="1000"
-      velocity="10" />
+      velocity="0.523599" />
   </joint>
   <link
     name="LFW">
@@ -328,10 +328,10 @@
     <axis
       xyz="0 0 1" />
     <limit
-      lower="-1.0472"
-      upper="1.0472"
+      lower="-0.436332"
+      upper="0.436332"
       effort="1000"
-      velocity="10" />
+      velocity="0.523599" />
   </joint>
   <link
     name="RFW">
@@ -476,10 +476,12 @@
       <lidar>
         <scan>
           <horizontal>
-            <samples>625</samples>
+            <!-- Centre rays between cube-face boundaries. Keep full circular
+                 coverage with no duplicate ray at the wrap point. -->
+            <samples>624</samples>
             <resolution>1</resolution>
-            <min_angle>-3.14159265</min_angle>
-            <max_angle>3.14159265</max_angle>
+            <min_angle>-3.136558049978</min_angle>
+            <max_angle>3.136558049978</max_angle>
           </horizontal>
           <vertical>
             <samples>16</samples>
@@ -506,13 +508,15 @@
       <right_joint>RR_JOINT</right_joint>
       <left_steering_joint>LF_JOINT</left_steering_joint>
       <right_steering_joint>RF_JOINT</right_steering_joint>
-      <kingpin_width>0.70478</kingpin_width>
-      <steering_limit>0.872665</steering_limit>
+      <!-- Equal steering targets, retaining the physical wheel separation. -->
+      <kingpin_width>0.0</kingpin_width>
+      <!-- Gazebo Sim 6 computes Rmin = wheel_base / sin(steering_limit). -->
+      <steering_limit>0.482026994</steering_limit>
       <wheel_base>0.70</wheel_base>
       <wheel_separation>0.70478</wheel_separation>
       <wheel_radius>0.1324</wheel_radius>
-      <min_velocity>-0.40</min_velocity>
-      <max_velocity>0.40</max_velocity>
+      <min_velocity>-0.80</min_velocity>
+      <max_velocity>0.80</max_velocity>
       <min_acceleration>-0.60</min_acceleration>
       <max_acceleration>0.60</max_acceleration>
       <frame_id>odom</frame_id>

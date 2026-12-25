@@ -31,7 +31,7 @@ class Recorder(Node):
         self.map_clouds = {}
         self.create_subscription(Clock,'/clock',lambda m:setattr(self,'clock',sec(m.clock)),qos_profile_sensor_data)
         self.create_subscription(PoseStamped,'/benchmark/ground_truth',lambda m:self.pose('truth',m.header,m.pose),100)
-        for topic, kind in [('/odom/raw','raw'),('/odometry/filtered','estimate'),('/benchmark/upstream_odom','native'),
+        for topic, kind in [('/odometry/filtered','estimate'),('/benchmark/upstream_odom','native'),
                             ('/lio_sam/mapping/odometry','lio_mapping')]:
             self.create_subscription(Odometry,topic,lambda m,k=kind:self.pose(k,m.header,m.pose.pose),qos_profile_sensor_data)
         self.create_subscription(TFMessage,'/tf',self.transforms,100)
@@ -40,7 +40,7 @@ class Recorder(Node):
         self.create_subscription(PointCloud2,'/benchmark/points',self.cloud,qos_profile_sensor_data)
         for topic in ('/cloud_registered','/kiss/local_map','/lio_sam/mapping/map_global'):
             self.create_subscription(PointCloud2,topic,lambda m,k=topic:self.map_clouds.__setitem__(k,m),qos_profile_sensor_data)
-        self.create_subscription(Imu,'/imu/data',lambda m:self.write('imu',stamp=sec(m.header.stamp),frame=m.header.frame_id),qos_profile_sensor_data)
+        self.create_subscription(Imu,'/benchmark/imu',lambda m:self.write('imu',stamp=sec(m.header.stamp),frame=m.header.frame_id),qos_profile_sensor_data)
         qos=QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(OccupancyGrid,'/map',self.map,qos)
         self.write('start',pid=os.getpid())
